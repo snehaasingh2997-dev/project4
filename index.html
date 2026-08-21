@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Print all the number between range</h1>
+    <label for="stnum">Start:</label><br>
+    <input type="text" id="stnum"><br>
+    <label for="endnum">End:</label><br>
+    <input type="text" id="endnum"><br>
+    <input type="button" value="submit" onclick="range()">
+    <h3>prime numbers</h3>
+    <div id="result" style="border: 2px solid black; height: 200px; width: 150px;">
+
+    </div>
+    <script>
+        function range() {
+            let prime = 0;
+            let primeno = "";
+            let start = Number(document.getElementById("stnum").value);
+            let end = Number(document.getElementById("endnum").value);
+
+            let i, j;
+            for (i = start; i <= end; i++) {
+
+                prime = 0;
+                for (j = 2; j <= i / 2; j++) {
+
+                    if (i % j == 0) {
+                        console.log("inside" + i + " prime:" + prime)
+                        prime++;
+                        break;
+                    }
+                } if (prime == 0) {
+                    console.log("hello" + prime);
+                    primeno += j + ",";
+                }
+            }
+
+            document.getElementById("result").textContent = primeno;
+
+        }
+    </script>
+
+
+</body>
+
+
+</html>
